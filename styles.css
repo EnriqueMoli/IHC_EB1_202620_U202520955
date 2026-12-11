@@ -1,0 +1,428 @@
+/* VARIABLES DE DISEÑO (Paleta ExploraPerú) */
+:root {
+    --verde-amazonico: #1B4332;      /* Color Dominante */
+    --verde-medio: #2D6A4F;          /* Hover y acentos secundarios */
+    --mostaza: #E9C46A;              /* 20% Acento principal / CTAs */
+    --mostaza-hover: #D4A338;
+    --blanco: #FFFFFF;               /* Fondo limpio */
+    --gris-fondo: #F4F7F5;           /* Contraste suave */
+    --texto-oscuro: #1F2937;
+    --texto-suave: #4B5563;
+    --radio: 10px;
+    --sombra: 0 4px 15px rgba(27, 67, 50, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* --- HEADER & NAV --- */
+.navbar {
+    background-color: var(--verde-amazonico);
+    padding: 1.1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--blanco);
+    font-size: 1.7rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--mostaza);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    padding-bottom: 4px;
+    transition: color 0.3s, border-color 0.3s;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--mostaza);
+    border-bottom: 2px solid var(--mostaza);
+}
+
+/* --- BOTONES (20% Mostaza) --- */
+.btn {
+    display: inline-block;
+    padding: 0.85rem 1.8rem;
+    border-radius: var(--radio);
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+    font-size: 1rem;
+}
+
+.btn-mostaza {
+    background-color: var(--mostaza);
+    color: var(--verde-amazonico);
+}
+
+.btn-mostaza:hover {
+    background-color: var(--mostaza-hover);
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 1.1rem 2.6rem;
+    font-size: 1.15rem;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* --- PANTALLA 1: HERO & NOSOTROS --- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 4rem 0;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+    border: 4px solid var(--verde-amazonico);
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--gris-fondo);
+    color: var(--verde-amazonico);
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--mostaza);
+}
+
+.hero-content h1 {
+    font-size: 2.8rem;
+    color: var(--verde-amazonico);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--texto-suave);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.nosotros-section {
+    background-color: var(--gris-fondo);
+    padding: 4.5rem 0;
+    border-top: 3px solid var(--mostaza);
+}
+
+.nosotros-content {
+    text-align: center;
+    max-width: 800px;
+}
+
+.nosotros-content h2 {
+    font-size: 2.2rem;
+    color: var(--verde-amazonico);
+    margin-bottom: 1.2rem;
+}
+
+.nosotros-content p {
+    font-size: 1.12rem;
+    line-height: 1.75;
+    color: var(--texto-oscuro);
+    margin-bottom: 2.5rem;
+}
+
+/* --- PANTALLA 2: FILTROS Y CARDS --- */
+.page-content {
+    padding: 3rem 0 4.5rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-header h1 {
+    color: var(--verde-amazonico);
+    font-size: 2.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.filter-bar {
+    background-color: var(--verde-amazonico);
+    padding: 1.5rem 2rem;
+    border-radius: var(--radio);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    color: var(--mostaza);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.filter-group select {
+    padding: 0.75rem;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    border: 1px solid #E5E7EB;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--verde-medio);
+    margin-bottom: 0.5rem;
+}
+
+.card-body h3 {
+    color: var(--verde-amazonico);
+    margin-bottom: 0.7rem;
+    font-size: 1.3rem;
+}
+
+.card-body p {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #F3F4F6;
+}
+
+.price-tag {
+    background-color: var(--mostaza);
+    color: var(--verde-amazonico);
+    font-weight: 800;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 1.05rem;
+}
+
+.btn-small {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    background-color: var(--verde-amazonico);
+    color: var(--blanco);
+}
+
+.btn-small:hover {
+    background-color: var(--verde-medio);
+}
+
+/* --- PANTALLA 3: FORMULARIO DE RESERVA --- */
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.booking-form {
+    background-color: var(--gris-fondo);
+    padding: 2.2rem;
+    border-radius: var(--radio);
+    border-top: 5px solid var(--verde-amazonico);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--verde-amazonico);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.8rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--blanco);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--mostaza);
+    border-color: var(--verde-amazonico);
+}
+
+.saved-bookings {
+    background-color: var(--verde-amazonico);
+    color: var(--blanco);
+    padding: 1.8rem;
+    border-radius: var(--radio);
+}
+
+.saved-bookings h3 {
+    color: var(--mostaza);
+    margin-bottom: 0.3rem;
+}
+
+.subtitle-small {
+    font-size: 0.85rem;
+    color: #D1FAE5;
+    margin-bottom: 1.2rem;
+}
+
+.reserva-item {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+    border-left: 4px solid var(--mostaza);
+    font-size: 0.9rem;
+}
+
+/* --- FOOTER --- */
+.footer {
+    background-color: var(--verde-amazonico);
+    color: var(--blanco);
+    padding: 1.5rem 0;
+    border-top: 4px solid var(--mostaza);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.footer-left {
+    font-weight: 700;
+    color: var(--mostaza);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero, .booking-layout, .form-row {
+        grid-template-columns: 1fr;
+    }
+    .nav-container, .footer-container {
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+    }
+}

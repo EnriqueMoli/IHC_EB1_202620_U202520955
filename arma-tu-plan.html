@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExploraPerú | Arma tu plan</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER Y NAVEGACIÓN (Idéntico a Pantalla 1) -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Explora<span>Perú</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html#nosotros">Nosotros</a></li>
+                    <li><a href="arma-tu-plan.html" class="active">Arma tu plan</a></li>
+                    <li><a href="reserva.html">Reserva</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        <div class="section-header">
+            <h1>Arma tu plan ideal</h1>
+            <p>Filtra según tus preferencias y encuentra toda la información centralizada en un solo clic.</p>
+        </div>
+
+        <!-- PANEL DE FILTROS -->
+        <section class="filter-bar">
+            <div class="filter-group">
+                <label for="filtro-ciudad">Ciudad / Destino</label>
+                <select id="filtro-ciudad">
+                    <option value="todos">Todas las ciudades</option>
+                    <option value="Cusco">Cusco</option>
+                    <option value="Iquitos">Iquitos (Amazonía)</option>
+                    <option value="Arequipa">Arequipa</option>
+                    <option value="Huaraz">Huaraz</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filtro-presupuesto">Presupuesto máximo (S/)</label>
+                <select id="filtro-presupuesto">
+                    <option value="todos">Cualquier presupuesto</option>
+                    <option value="300">Hasta S/ 300</option>
+                    <option value="600">Hasta S/ 600</option>
+                    <option value="1200">Hasta S/ 1,200</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filtro-actividad">Tipo de actividad</label>
+                <select id="filtro-actividad">
+                    <option value="todos">Todas las actividades</option>
+                    <option value="Cultura">Cultura e Historia</option>
+                    <option value="Naturaleza">Naturaleza y Selva</option>
+                    <option value="Aventura">Aventura y Trekking</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- GRILLA DE RESULTADOS DINÁMICOS -->
+        <section id="resultados-destinos" class="cards-grid">
+            <!-- Las tarjetas se cargan dinámicamente desde app.js -->
+        </section>
+    </main>
+
+    <!-- FOOTER (Idéntico a Pantalla 1) -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <p class="footer-left">Un mundo nuevo te espera</p>
+            <p class="footer-right">Todos los derechos están reservados &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

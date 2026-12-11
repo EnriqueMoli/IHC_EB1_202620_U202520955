@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExploraPerú | Reserva tu viaje</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER Y NAVEGACIÓN (Idéntico a anteriores) -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Explora<span>Perú</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html#nosotros">Nosotros</a></li>
+                    <li><a href="arma-tu-plan.html">Arma tu plan</a></li>
+                    <li><a href="reserva.html" class="active">Reserva</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        <div class="section-header">
+            <h1>Completa tu Reserva</h1>
+            <p>Ingresa tus datos y el destino elegido. Nosotros enviaremos tu solicitud directamente a nuestras agencias aliadas.</p>
+        </div>
+
+        <div class="booking-layout">
+            <!-- FORMULARIO DE RESERVA -->
+            <form id="form-reserva" class="booking-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombres *</label>
+                        <input type="text" id="nombre" required placeholder="Ej. Carlos Alberto">
+                    </div>
+                    <div class="form-group">
+                        <label for="apellidos">Apellidos *</label>
+                        <input type="text" id="apellidos" required placeholder="Ej. Mendoza Quispe">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dni">DNI *</label>
+                        <input type="text" id="dni" maxlength="8" pattern="[0-9]{8}" required placeholder="8 dígitos">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Número de Teléfono *</label>
+                        <input type="tel" id="telefono" required placeholder="Ej. 987 654 321">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico *</label>
+                    <input type="email" id="correo" required placeholder="ejemplo@correo.com">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ciudad-destino">Ciudad que deseas visitar *</label>
+                        <select id="ciudad-destino" required>
+                            <option value="">Selecciona un destino...</option>
+                            <option value="Cusco">Cusco</option>
+                            <option value="Iquitos">Iquitos (Amazonía)</option>
+                            <option value="Arequipa">Arequipa</option>
+                            <option value="Huaraz">Huaraz</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha-viaje">Fecha planeada del viaje *</label>
+                        <input type="date" id="fecha-viaje" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-mostaza btn-large btn-full">Reservar Ahora</button>
+            </form>
+
+            <!-- PANEL DE RESERVAS GUARDADAS PARA AGENCIAS -->
+            <aside class="saved-bookings">
+                <h3>Solicitudes Guardadas</h3>
+                <p class="subtitle-small">Registro listo para enviar a agencias operadoras:</p>
+                <div id="lista-reservas">
+                    <!-- Se llena dinámicamente con JS -->
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- FOOTER (Idéntico a anteriores) -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <p class="footer-left">Un mundo nuevo te espera</p>
+            <p class="footer-right">Todos los derechos están reservados &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
